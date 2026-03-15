@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude 日本語音声入力</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: #1a1a2e;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    #setup {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    #setup label {
+      font-size: 0.85rem;
+      color: #555;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    #setup input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    #chat {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #messages {
+      padding: 20px;
+      min-height: 300px;
+      max-height: 50vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #5c6bc0;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: #f1f3f4;
+      color: #1a1a2e;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.system {
+      align-self: center;
+      background: transparent;
+      color: #999;
+      font-size: 0.8rem;
+    }
+
+    #controls {
+      border-top: 1px solid #eee;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #transcript-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 60px;
+      font-family: inherit;
+    }
+
+    #transcript-box:focus { outline: none; border-color: #5c6bc0; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #btn-mic {
+      background: #5c6bc0;
+      color: #fff;
+      flex: 1;
+    }
+
+    #btn-mic.listening {
+      background: #e53935;
+      animation: pulse 1s infinite;
+    }
+
+    #btn-send {
+      background: #43a047;
+      color: #fff;
+      flex: 1;
+    }
+
+    #btn-clear {
+      background: #eee;
+      color: #555;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    #status {
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #ccc;
+      border-top-color: #5c6bc0;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <h1>🎤 Claude 日本語音声入力</h1>
+
+  <div id="setup">
+    <label for="api-key">Anthropic API キー</label>
+    <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off" />
+  </div>
+
+  <div id="chat">
+    <div id="messages">
+      <div class="msg system">マイクボタンを押して話しかけてください</div>
+    </div>
+
+    <div id="controls">
+      <textarea id="transcript-box" placeholder="ここに音声認識結果が表示されます。直接編集もできます。"></textarea>
+      <div class="btn-row">
+        <button id="btn-mic">🎤 話す</button>
+        <button id="btn-send">送信</button>
+        <button id="btn-clear">クリア</button>
+      </div>
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const apiKeyInput = document.getElementById('api-key');
+    const messagesEl = document.getElementById('messages');
+    const transcriptBox = document.getElementById('transcript-box');
+    const btnMic = document.getElementById('btn-mic');
+    const btnSend = document.getElementById('btn-send');
+    const btnClear = document.getElementById('btn-clear');
+    const statusEl = document.getElementById('status');
+
+    // ── 会話履歴 ──
+    const history = [];
+
+    // ── Web Speech API ──
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'ja-JP';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        isListening = true;
+        btnMic.textContent = '⏹ 停止';
+        btnMic.classList.add('listening');
+        setStatus('🎤 聞いています...');
+      };
+
+      recognition.onresult = (e) => {
+        let interim = '';
+        let final = '';
+        for (const result of e.results) {
+          if (result.isFinal) final += result[0].transcript;
+          else interim += result[0].transcript;
+        }
+        transcriptBox.value = (final || interim);
+      };
+
+      recognition.onerror = (e) => {
+        setStatus(`音声認識エラー: ${e.error}`);
+        stopListening();
+      };
+
+      recognition.onend = () => stopListening();
+    } else {
+      btnMic.disabled = true;
+      btnMic.textContent = '音声入力非対応';
+      setStatus('このブラウザは Web Speech API に対応していません（Chrome 推奨）');
+    }
+
+    function stopListening() {
+      isListening = false;
+      btnMic.textContent = '🎤 話す';
+      btnMic.classList.remove('listening');
+      setStatus('');
+    }
+
+    btnMic.addEventListener('click', () => {
+      if (!recognition) return;
+      if (isListening) {
+        recognition.stop();
+      } else {
+        transcriptBox.value = '';
+        recognition.start();
+      }
+    });
+
+    // ── Claude API 呼び出し ──
+    btnSend.addEventListener('click', sendMessage);
+    transcriptBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    });
+
+    async function sendMessage() {
+      const text = transcriptBox.value.trim();
+      if (!text) return;
+
+      const apiKey = apiKeyInput.value.trim();
+      if (!apiKey) {
+        setStatus('API キーを入力してください');
+        return;
+      }
+
+      transcriptBox.value = '';
+      addMessage('user', text);
+      history.push({ role: 'user', content: text });
+
+      btnSend.disabled = true;
+      btnMic.disabled = true;
+      setStatus('<span class="spinner"></span>Claude が応答中...');
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+            'anthropic-dangerous-direct-browser-calls': 'true',
+          },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1024,
+            system: 'あなたは日本語で話す親切なアシスタントです。日本語で回答してください。',
+            messages: history,
+          }),
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.error?.message || res.statusText);
+        }
+
+        const data = await res.json();
+        const reply = data.content[0].text;
+        history.push({ role: 'assistant', content: reply });
+        addMessage('assistant', reply);
+        setStatus('');
+      } catch (e) {
+        setStatus(`エラー: ${e.message}`);
+        history.pop();
+      } finally {
+        btnSend.disabled = false;
+        if (recognition) btnMic.disabled = false;
+      }
+    }
+
+    function addMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function setStatus(html) {
+      statusEl.innerHTML = html;
+    }
+
+    btnClear.addEventListener('click', () => {
+      history.length = 0;
+      messagesEl.innerHTML = '<div class="msg system">会話をリセットしました</div>';
+      transcriptBox.value = '';
+      setStatus('');
+    });
+  </script>
+</body>
+</html>
