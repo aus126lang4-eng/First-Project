@@ -1,0 +1,58 @@
+[
+  {
+    "id": "AAMkAD-mock-001",
+    "subject": "Acme Corp - QBR Preparation",
+    "start": "2026-05-21T10:00:00+09:00",
+    "end": "2026-05-21T11:00:00+09:00",
+    "organizer": "tanaka@acme.example.com",
+    "attendees": [
+      "tanaka@acme.example.com",
+      "yamada.cs@acme.example.com",
+      "me@sap.example.com"
+    ],
+    "body_preview": "Q2 QBR resources, upcoming renewal in August, integration questions about S/4HANA Cloud.",
+    "is_online_meeting": true,
+    "categories": ["Customer", "QBR"]
+  },
+  {
+    "id": "AAMkAD-mock-002",
+    "subject": "Weekly CSM Team Sync",
+    "start": "2026-05-21T13:00:00+09:00",
+    "end": "2026-05-21T13:30:00+09:00",
+    "organizer": "manager@sap.example.com",
+    "attendees": [
+      "manager@sap.example.com",
+      "me@sap.example.com",
+      "csm-team@sap.example.com"
+    ],
+    "body_preview": "Weekly internal sync. Pipeline review, account hot list.",
+    "is_online_meeting": true,
+    "categories": ["Internal"]
+  },
+  {
+    "id": "AAMkAD-mock-003",
+    "subject": "Globex Industries - Renewal Discussion",
+    "start": "2026-05-21T15:00:00+09:00",
+    "end": "2026-05-21T16:00:00+09:00",
+    "organizer": "me@sap.example.com",
+    "attendees": [
+      "me@sap.example.com",
+      "procurement@globex.example.com",
+      "it-director@globex.example.com"
+    ],
+    "body_preview": "Discuss FY27 renewal terms, additional user licenses for SuccessFactors, pricing pushback from procurement.",
+    "is_online_meeting": true,
+    "categories": ["Customer", "Renewal"]
+  },
+  {
+    "id": "AAMkAD-mock-004",
+    "subject": "Lunch",
+    "start": "2026-05-21T12:00:00+09:00",
+    "end": "2026-05-21T13:00:00+09:00",
+    "organizer": "me@sap.example.com",
+    "attendees": ["me@sap.example.com"],
+    "body_preview": "",
+    "is_online_meeting": false,
+    "categories": []
+  }
+]
