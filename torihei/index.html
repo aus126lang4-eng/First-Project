@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>からあげ とりへい｜家族みんなで楽しむ揚げたて唐揚げ</title>
+  <meta name="description" content="からあげ専門店「とりへい」。秘伝のタレに漬け込んだジューシーな揚げたて唐揚げを、ご家族みんなで。お子さま向けメニュー・キッズスペースもご用意しています。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍗</text></svg>" />
+  <style>
+    :root {
+      --orange: #f5872e;
+      --orange-dark: #e2701a;
+      --cream: #fff7ec;
+      --brown: #5a3b22;
+      --red: #e94f37;
+      --green: #5a9367;
+      --yellow: #ffd34e;
+      --shadow: 0 8px 24px rgba(90, 59, 34, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--brown);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── ヘッダー ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 247, 236, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--yellow);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--orange-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo span { font-size: 1.6rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange-dark); border-color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 9px 18px !important;
+      border-radius: 999px;
+      border: none !important;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-cta:hover { background: var(--orange-dark); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── ヒーロー ── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 70px 20px 90px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 211, 78, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(233, 79, 55, 0.18), transparent 40%),
+        var(--cream);
+      overflow: hidden;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--brown);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .hl {
+      color: var(--orange-dark);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .hero h1 .hl::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 4px;
+      height: 10px;
+      background: var(--yellow);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+      max-width: 620px;
+      margin: 0 auto 34px;
+      color: #7a5a3e;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--orange-dark);
+      border: 2px solid var(--orange);
+    }
+
+    .hero-emojis {
+      margin-top: 46px;
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      letter-spacing: 8px;
+    }
+
+    /* ── 共通セクション ── */
+    section { padding: 70px 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-head .kicker {
+      display: inline-block;
+      color: var(--orange-dark);
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+      font-weight: 800;
+    }
+
+    .section-head p { color: #7a5a3e; margin-top: 10px; }
+
+    /* ── こだわり ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .feature {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 2px solid #fff;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .feature:hover { transform: translateY(-4px); border-color: var(--yellow); }
+
+    .feature .ico {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--orange-dark);
+    }
+
+    .feature p { font-size: 0.95rem; color: #7a5a3e; }
+
+    /* ── メニュー ── */
+    #menu { background: linear-gradient(180deg, #fff7ec 0%, #ffeed6 100%); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .card .thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: radial-gradient(circle at 50% 40%, var(--yellow), #ffe9a8);
+    }
+
+    .card.fam .thumb { background: radial-gradient(circle at 50% 40%, #ffd9b0, #ffcf9c); }
+    .card.kids .thumb { background: radial-gradient(circle at 50% 40%, #bfe3c8, #a8d8b4); }
+    .card.spicy .thumb { background: radial-gradient(circle at 50% 40%, #ffb3a3, #ff9b88); }
+
+    .card .body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--green);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tag.kids { background: var(--green); }
+    .tag.hot { background: var(--red); }
+    .tag.pop { background: var(--orange); }
+
+    .card .desc {
+      font-size: 0.9rem;
+      color: #7a5a3e;
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .card .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--orange-dark);
+    }
+
+    .card .price small { font-size: 0.75rem; font-weight: 600; color: #a98; }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #7a5a3e;
+    }
+
+    /* ── ファミリー歓迎 ── */
+    .family-banner {
+      background: var(--green);
+      color: #fff;
+      border-radius: 24px;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .family-banner h2 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      margin-bottom: 14px;
+    }
+
+    .family-banner ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .family-banner li {
+      background: rgba(255,255,255,0.15);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .family-banner .emoji-big {
+      font-size: clamp(4rem, 16vw, 8rem);
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .family-banner { grid-template-columns: 1fr; text-align: center; }
+      .family-banner ul { text-align: left; }
+    }
+
+    /* ── 店舗情報 ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    @media (max-width: 680px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      color: var(--orange-dark);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+
+    .info-table th, .info-table td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px dashed #eadbc8;
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    .info-table th {
+      width: 38%;
+      color: var(--orange-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .map-embed {
+      margin-top: 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--yellow);
+    }
+
+    .map-embed iframe { width: 100%; height: 220px; border: 0; display: block; }
+
+    .tel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .tel-btn:hover { background: var(--orange-dark); }
+
+    /* ── お客さまの声 ── */
+    #voices { background: linear-gradient(180deg, #ffeed6 0%, #fff7ec 100%); }
+
+    .voices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .voice {
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .voice .stars { color: var(--yellow); font-size: 1.1rem; margin-bottom: 10px; }
+    .voice p { font-size: 0.95rem; margin-bottom: 14px; }
+    .voice .name { font-size: 0.85rem; font-weight: 700; color: var(--orange-dark); }
+
+    /* ── CTA ── */
+    .cta-band {
+      background: var(--orange);
+      color: #fff;
+      text-align: center;
+      border-radius: 24px;
+      padding: 50px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-band h2 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin-bottom: 12px; }
+    .cta-band p { margin-bottom: 26px; opacity: 0.95; }
+
+    .cta-band .btn-primary { background: #fff; color: var(--orange-dark); }
+    .cta-band .btn-primary:hover { background: var(--yellow); }
+
+    /* ── フッター ── */
+    footer {
+      background: var(--brown);
+      color: #f5e6d3;
+      padding: 44px 20px 28px;
+      text-align: center;
+    }
+
+    footer .logo { color: var(--yellow); justify-content: center; margin-bottom: 14px; }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a { text-decoration: none; font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--yellow); }
+
+    .copy { font-size: 0.8rem; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo"><span>🍗</span>からあげ とりへい</a>
+      <ul class="nav-links">
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#family">ファミリー</a></li>
+        <li><a href="#info">店舗情報</a></li>
+        <li><a href="#voices">お客さまの声</a></li>
+        <li><a href="tel:0120-123-456" class="nav-cta">📞 ご予約</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ヒーロー -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="badge">🎉 おかげさまで地域No.1の人気店</span>
+      <h1>家族みんなで、<br><span class="hl">揚げたてアツアツ</span><br>のしあわせ。</h1>
+      <p class="lead">
+        秘伝のタレにじっくり漬け込んだ、ジューシーでやわらかい唐揚げ。
+        お子さまからおじいちゃん・おばあちゃんまで、みんなが笑顔になる味をお届けします。
+      </p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">🍗 メニューを見る</a>
+        <a href="tel:0120-123-456" class="btn btn-outline">📞 お持ち帰り予約</a>
+      </div>
+      <div class="hero-emojis">🍗 🍱 👨‍👩‍👧‍👦 🍟 😋</div>
+    </div>
+  </section>
+
+  <!-- こだわり -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">OUR PROMISE</span>
+        <h2>とりへいの3つのこだわり</h2>
+        <p>毎日たべても飽きない、やさしい味づくり。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">🐔</div>
+          <h3>新鮮な国産鶏</h3>
+          <p>毎朝届く国産若鶏のもも肉だけを使用。やわらかくてジューシーな食感です。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🥢</div>
+          <h3>秘伝の漬け込みダレ</h3>
+          <p>しょうが・にんにく・しょうゆをブレンドした、創業から守る自家製ダレ。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🌿</div>
+          <h3>体にやさしい油</h3>
+          <p>こだわりの植物油を毎日交換。胃もたれしにくく、お子さまにも安心です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">MENU</span>
+        <h2>えらべる！うれしいメニュー</h2>
+        <p>単品からご家族用のシェアパックまで。お好みに合わせてどうぞ。</p>
+      </div>
+      <div class="menu-grid">
+
+        <div class="card">
+          <div class="thumb">🍗</div>
+          <div class="body">
+            <h3>名物 とりへい唐揚げ <span class="tag pop">一番人気</span></h3>
+            <p class="desc">創業から変わらぬ定番の味。外はカリッ、中はジューシー。まずはこれを。</p>
+            <div class="price">¥120 <small>／ 1個</small></div>
+          </div>
+        </div>
+
+        <div class="card fam">
+          <div class="thumb">🍱</div>
+          <div class="body">
+            <h3>ファミリーパック <span class="tag pop">お得</span></h3>
+            <p class="desc">唐揚げ20個＋ポテト＋ナゲット。4人家族にちょうどいいボリューム満点セット。</p>
+            <div class="price">¥1,980 <small>／ セット</small></div>
+          </div>
+        </div>
+
+        <div class="card kids">
+          <div class="thumb">🧒</div>
+          <div class="body">
+            <h3>キッズからあげBOX <span class="tag kids">お子さま</span></h3>
+            <p class="desc">食べやすい小さめサイズの唐揚げ・ポテト・ジュース付き。おもちゃのおまけも！</p>
+            <div class="price">¥500 <small>／ BOX</small></div>
+          </div>
+        </div>
+
+        <div class="card spicy">
+          <div class="thumb">🌶️</div>
+          <div class="body">
+            <h3>ピリ辛スパイシー <span class="tag hot">大人気</span></h3>
+            <p class="desc">特製スパイスをまとった、おとな向けのやみつき味。お酒のお供にも。</p>
+            <div class="price">¥140 <small>／ 1個</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="thumb">🍙</div>
+          <div class="body">
+            <h3>からあげ弁当 <span class="tag pop">日替わり</span></h3>
+            <p class="desc">ごはん・お惣菜つきの満足弁当。お昼ごはんや夕食の一品にぴったり。</p>
+            <div class="price">¥650 <small>／ 個</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="thumb">🍟</div>
+          <div class="body">
+            <h3>サイドメニュー</h3>
+            <p class="desc">ポテト・ナゲット・からあげチーズなど。みんなでシェアして楽しめます。</p>
+            <div class="price">¥200〜 <small>／ 各種</small></div>
+          </div>
+        </div>
+
+      </div>
+      <p class="menu-note">※ 価格はすべて税込です。アレルギー対応・量の調整はお気軽にスタッフへご相談ください。</p>
+    </div>
+  </section>
+
+  <!-- ファミリー歓迎 -->
+  <section id="family">
+    <div class="wrap">
+      <div class="family-banner">
+        <div>
+          <h2>👨‍👩‍👧‍👦 お子さま連れ、大歓迎！</h2>
+          <p style="margin-bottom:18px;opacity:.95;">ご家族でゆっくり過ごしていただけるよう、うれしい設備とサービスをご用意しています。</p>
+          <ul>
+            <li>🪑 ベビーチェア・お子さま用食器あり</li>
+            <li>🧸 ちいさなキッズスペースを完備</li>
+            <li>🎁 キッズメニューにおもちゃのおまけ</li>
+            <li>🚗 駐車場20台・ベビーカーOK</li>
+          </ul>
+        </div>
+        <div class="emoji-big">🍗😊</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 店舗情報 -->
+  <section id="info">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">SHOP INFO</span>
+        <h2>店舗のご案内</h2>
+        <p>お持ち帰り・イートインどちらも承っています。</p>
+      </div>
+      <div class="info-grid">
+
+        <div class="info-card">
+          <h3>🏠 店舗情報</h3>
+          <table class="info-table">
+            <tr><th>店名</th><td>からあげ とりへい</td></tr>
+            <tr><th>住所</th><td>〒000-0000<br>○○県○○市ふぁみり〜町1-2-3</td></tr>
+            <tr><th>営業時間</th><td>11:00 〜 21:00<br>（ラストオーダー 20:30）</td></tr>
+            <tr><th>定休日</th><td>水曜日</td></tr>
+            <tr><th>駐車場</th><td>あり（20台）</td></tr>
+            <tr><th>支払い</th><td>現金・各種QR・クレジット可</td></tr>
+          </table>
+          <a href="tel:0120-123-456" class="tel-btn">📞 0120-123-456</a>
+        </div>
+
+        <div class="info-card">
+          <h3>🗺️ アクセス</h3>
+          <p style="font-size:0.95rem;color:#7a5a3e;">○○駅から徒歩5分。大通り沿いの黄色い看板が目印です。お車でのご来店も便利な駐車場完備。</p>
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%A7%85&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="とりへい 地図"></iframe>
+          </div>
+          <p style="font-size:0.8rem;color:#a98;margin-top:10px;">※ 地図はイメージです。正式な所在地は開店時に掲載します。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- お客さまの声 -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">VOICES</span>
+        <h2>ご家族からの声</h2>
+      </div>
+      <div class="voices">
+        <div class="voice">
+          <div class="stars">★★★★★</div>
+          <p>「子どもがキッズBOXのおもちゃに大喜び！揚げたてで衣もサクサク、家族みんなのお気に入りです。」</p>
+          <div class="name">— 30代ママ・3人家族</div>
+        </div>
+        <div class="voice">
+          <div class="stars">★★★★★</div>
+          <p>「ファミリーパックがとにかくお得。週末のごはんはいつもとりへいさんに頼っています。」</p>
+          <div class="name">— 40代パパ・5人家族</div>
+        </div>
+        <div class="voice">
+          <div class="stars">★★★★★</div>
+          <p>「やさしい味付けで、おじいちゃんおばあちゃんも一緒に楽しめました。胃もたれしないのが嬉しい。」</p>
+          <div class="name">— 三世代でご利用</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>今夜は、揚げたて唐揚げで決まり！🍗</h2>
+        <p>お電話一本でスムーズにお受け取り。ご家族のだんらんに、ぜひとりへいを。</p>
+        <a href="tel:0120-123-456" class="btn btn-primary">📞 お持ち帰りを予約する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="logo"><span>🍗</span>からあげ とりへい</div>
+    <ul class="footer-links">
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#family">ファミリー</a></li>
+      <li><a href="#info">店舗情報</a></li>
+      <li><a href="#voices">お客さまの声</a></li>
+    </ul>
+    <p class="copy">© 2026 からあげ とりへい｜家族みんなのとなりの唐揚げ屋さん</p>
+  </footer>
+
+</body>
+</html>
